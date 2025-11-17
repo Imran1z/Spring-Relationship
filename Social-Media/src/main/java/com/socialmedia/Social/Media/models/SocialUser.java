@@ -1,9 +1,6 @@
 package com.socialmedia.Social.Media.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
@@ -14,4 +11,10 @@ public class SocialUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+//“mappedBy” means don’t create a foreign key here
+//Social user owns the relationship
+    @OneToOne(mappedBy = "socialUser")
+//    @JoinColumn(name = "social_profile")
+    private SocialProfile socialProfile;
 }

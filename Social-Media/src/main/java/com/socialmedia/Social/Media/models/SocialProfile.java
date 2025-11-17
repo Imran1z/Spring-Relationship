@@ -14,5 +14,5 @@ public class SocialProfile {
 
     @OneToOne
     @JoinColumn(name = "social_user")
-    private SocialUser socialUser;
+     private SocialUser socialUser;
 }
